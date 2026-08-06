@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project secrets & local data
+secrets/
+*.pem
+*.key
+private.key
+data/
+scan_data/
+*.parquet
+!tests/fixtures/**
+.DS_Store
