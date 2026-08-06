@@ -29,14 +29,14 @@ Checklist only — **do not put secret values in this file**.
 
 | Item | Status |
 |------|--------|
-| `context/` knowledge base | In progress |
-| App skeleton / Compose / `.env.example` | Pending |
-| DB models + health | Pending |
-| DocuSign JWT auth | Pending |
-| Extraction + rate limits | Pending |
-| Normalization | Pending |
-| MinIO + HMAC + DLQ | Pending |
-| Tests + README polish | Pending |
+| `context/` knowledge base | Done |
+| App skeleton / Compose / `.env.example` | Done |
+| DB models + health | Done |
+| DocuSign JWT auth | Done |
+| Extraction + rate limits | Done |
+| Normalization | Done |
+| MinIO + HMAC + DLQ | Done |
+| Tests + README polish | Done |
 
 ## Secrets (local only)
 

@@ -15,12 +15,17 @@ Living record of what was built and verified. Update at the end of each phase.
 
 - Created `context/` knowledge base (overview, architecture, stack, setup, data model, API, progress, decisions)
 
-## Pending phases
+## 2026-08-05 — Implementation (Phases 0–6)
 
-- Phase 0: project skeleton
-- Phase 1: config / DB / health
-- Phase 2: DocuSign JWT auth
-- Phase 3: extraction + rate limits
-- Phase 4: normalization
-- Phase 5: MinIO + HMAC + DLQ
-- Phase 6: tests + docs polish
+- Scaffolded FastAPI app, requirements, Docker Compose, Dockerfile, `.env.example`
+- Postgres models + Alembic `0001_initial`; `/api/health`, `/api/stats`
+- DocuSign JWT auth client + `/api/validate-credentials`
+- Extraction with pagination, rate-limit handling, checkpoints, scan API
+- Normalizers + normalization API + Parquet output
+- MinIO upload, DLQ, audit, HMAC auth, maintenance endpoints
+- Unit tests, README, WRITEUP
+
+## Verification
+
+- Run `pytest -q` locally after `pip install -r requirements.txt`
+- Run Compose + validate-credentials against demo account for live auth check

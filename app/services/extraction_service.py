@@ -284,18 +284,7 @@ class ExtractionService:
                 job.entity_record_counts = stats
                 job.updated_at = datetime.now(timezone.utc)
                 db.commit()
-            # Leave job ready for normalization; mark fetching complete by setting PENDING-like intermediate
-            # Use FETCHING_DETAILS complete → caller/normalize can proceed. Mark as still not COMPLETED.
-            # Convention: after fetch, status stays at FETCHING_DETAILS until normalize starts,
-            # or we set a soft state. DESIGN goes to NORMALIZING next. Keep as FETCHING_DETAILS done
-            # by moving heartbeat and leaving status; extraction_service marks ready via counts.
-            # Set status back to a clear "fetched" by using PENDING? Better: leave COMPLETED only after upload.
-            # After fetch only, set status to FETCHING_DETAILS finished — use a custom approach:
-            jobs.update_job_status(scan_id, JobStatus.PENDING)
-            # Actually after successful fetch awaiting normalize, use COMPLETED only at end.
-            # Re-read DESIGN: after fetch → NORMALIZING. If normalize is separate endpoint,
-            # park job as FETCHING_DETAILS completed. We'll set status to PENDING with note —
-            # cleaner: set FAILED-free and use FETCHING_DETAILS as last fetch state then allow normalize.
+            # Fetch complete; awaiting normalize (or auto-normalize from the API layer).
             jobs.update_job_status(scan_id, JobStatus.FETCHING_DETAILS)
             logger.info("Scan %s fetch complete: %s", scan_id, stats)
         except Exception as exc:  # noqa: BLE001
